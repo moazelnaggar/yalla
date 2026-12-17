@@ -170,7 +170,7 @@ en:{today:"Today",habits:"Habits",learn:"Learning",jobs:"Jobs",progress:"Progres
  st:{todo:"Not started",applied:"Applied",approved:"Approved – pay!",paid:"Paid",studying:"Studying",done:"Done",rejected:"Rejected",interview:"Interview",offer:"Offer 🎉"},
  days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],offline:"Works offline ✔",about:"Your data stays on this phone. Download a backup now and then.",
  when:"When",dueIn:"due in",daysW:"days",dueToday:"due today",late:"late",added:"Added ✔",
- taskTitle:"Task",date:"Date",plan:"Plan ahead",planDays:"Which days?",once:"Just this date",everyDay:"Every day",pickDays:"Chosen weekdays",until:"Until",planned:"Planned ✔",gTitle:"Google Calendar",gConnect:"Connect Google Calendar",gSync:"Sync now",gSynced:"Synced",gNote:"Your calendar events show up here and timed tasks go to your calendar automatically (with a phone reminder).",gOff:"Disconnect",gFromCal:"From your calendar",gNeed:"Tap to sync calendar",gFail:"Could not reach Google – showing the last saved events",gNoEv:"No calendar events today.",habitsEmpty:"No habits yet.",learnEmpty:"Add the courses you are taking.",jobsEmpty:"Track every application here."},
+ taskTitle:"Task",date:"Date",speak:"Speak",listening:"Listening… speak now",noMic:"Voice typing isn't supported in this browser. Use Chrome.",heard:"I heard",plan:"Plan ahead",planDays:"Which days?",once:"Just this date",everyDay:"Every day",pickDays:"Chosen weekdays",until:"Until",planned:"Planned ✔",gTitle:"Google Calendar",gConnect:"Connect Google Calendar",gSync:"Sync now",gSynced:"Synced",gNote:"Your calendar events show up here and timed tasks go to your calendar automatically (with a phone reminder).",gOff:"Disconnect",gFromCal:"From your calendar",gNeed:"Tap to sync calendar",gFail:"Could not reach Google – showing the last saved events",gNoEv:"No calendar events today.",habitsEmpty:"No habits yet.",learnEmpty:"Add the courses you are taking.",jobsEmpty:"Track every application here."},
 ar:{today:"النهارده",habits:"العادات",learn:"التعلّم",jobs:"الوظايف",progress:"التقدّم",settings:"الإعدادات",
  doneToday:"خلصانين النهارده",streak:"يوم ورا بعض",best:"أحسن رقم",addTask:"ضيف مهمة…",add:"ضيف",time:"الوقت",
  tasksFor:"مهام النهارده",noTasks:"لسه مفيش حاجة. ضيف مهمة واحدة تقدر تخلصها النهارده.",overdue:"متأخرة",
@@ -188,7 +188,7 @@ ar:{today:"النهارده",habits:"العادات",learn:"التعلّم",jobs
  st:{todo:"لسه",applied:"قدّمت",approved:"اتقبل – ادفع!",paid:"دفعت",studying:"بذاكر",done:"خلص",rejected:"اترفض",interview:"مقابلة",offer:"عرض 🎉"},
  days:["حد","اتنين","تلات","أربع","خميس","جمعة","سبت"],offline:"شغال من غير نت ✔",about:"بياناتك على الموبايل ده بس. نزّل نسخة احتياطية كل فترة.",
  when:"إمتى",dueIn:"فاضل",daysW:"يوم",dueToday:"النهارده آخر يوم",late:"متأخر",added:"اتضافت ✔",
- taskTitle:"المهمة",date:"التاريخ",plan:"خطط لقدّام",planDays:"أنهي أيام؟",once:"التاريخ ده بس",everyDay:"كل يوم",pickDays:"أيام أختارها",until:"لحد",planned:"اتخططت ✔",gTitle:"جوجل كالندر",gConnect:"اربط جوجل كالندر",gSync:"زامن دلوقتي",gSynced:"اتزامن",gNote:"مواعيد الكالندر بتظهر هنا، والمهام اللي ليها وقت بتتضاف للكالندر لوحدها (مع تنبيه على الموبايل).",gOff:"فك الربط",gFromCal:"من الكالندر بتاعك",gNeed:"دوس عشان تزامن الكالندر",gFail:"مقدرتش أوصل لجوجل – دي آخر مواعيد محفوظة",gNoEv:"مفيش مواعيد في الكالندر النهارده.",habitsEmpty:"مفيش عادات لسه.",learnEmpty:"ضيف الكورسات اللي بتاخدها.",jobsEmpty:"سجّل كل تقديم هنا."}
+ taskTitle:"المهمة",date:"التاريخ",speak:"اتكلم",listening:"بسمعك… اتكلم",noMic:"الكتابة بالصوت مش متاحة في المتصفح ده. استخدم كروم.",heard:"سمعت",plan:"خطط لقدّام",planDays:"أنهي أيام؟",once:"التاريخ ده بس",everyDay:"كل يوم",pickDays:"أيام أختارها",until:"لحد",planned:"اتخططت ✔",gTitle:"جوجل كالندر",gConnect:"اربط جوجل كالندر",gSync:"زامن دلوقتي",gSynced:"اتزامن",gNote:"مواعيد الكالندر بتظهر هنا، والمهام اللي ليها وقت بتتضاف للكالندر لوحدها (مع تنبيه على الموبايل).",gOff:"فك الربط",gFromCal:"من الكالندر بتاعك",gNeed:"دوس عشان تزامن الكالندر",gFail:"مقدرتش أوصل لجوجل – دي آخر مواعيد محفوظة",gNoEv:"مفيش مواعيد في الكالندر النهارده.",habitsEmpty:"مفيش عادات لسه.",learnEmpty:"ضيف الكورسات اللي بتاخدها.",jobsEmpty:"سجّل كل تقديم هنا."}
 };
 const t=k=>T[S.lang][k]??T.en[k]??k;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -365,7 +365,7 @@ function viewToday(){
   <div class="card"><form class="add" id="add-task">
     <input type="text" id="nt" placeholder="${t("addTask")}" aria-label="${t("addTask")}" required>
     <input type="time" id="ntime" aria-label="${t("time")}">
-    <button class="btn mango">${t("add")}</button><button type="button" class="btn ghost" id="plan-btn">📆 ${t("plan")}</button></form></div>
+    <button class="btn mango">${t("add")}</button><button type="button" class="btn" id="mic-btn" aria-label="${t("speak")}">🎤 ${t("speak")}</button><button type="button" class="btn ghost" id="plan-btn">📆 ${t("plan")}</button></form></div>
   ${calSection(k)}
   ${late.length?`<h2>⏰ ${t("overdue")}</h2><div class="card">${late.map(taskRow).join("")}</div>`:""}
   <h2>${t("tasksFor")}</h2>
@@ -484,15 +484,16 @@ function editItem(kind,x){
    isNew?null:()=>{S[kind]=S[kind].filter(y=>y!==x)});
 }
 
-function planDialog(){
+function planDialog(pre){pre=pre||{};
   const wd=t("days").map((d,i)=>`<label style="display:inline-flex;gap:4px;align-items:center;margin:4px 8px 0 0;color:var(--ink)"><input type="checkbox" name="wd" value="${i}" style="width:auto">${d}</label>`).join("");
   openDialog(`<h3 style="margin:0">📆 ${t("plan")}</h3>
-   <label>${t("taskTitle")}</label><input name="title" required>
-   <div class="row"><div class="grow"><label>${t("date")}</label><input type="date" name="date" value="${addDays(today(),1)}" min="${today()}" required></div>
-   <div class="grow"><label>${t("time")}</label><input type="time" name="time"></div></div>
+   ${pre.heard?`<p class="small muted" style="margin:6px 0 0">🎤 ${t("heard")}: “${esc(pre.heard)}”</p>`:""}
+   <label>${t("taskTitle")}</label><input name="title" required value="${esc(pre.title||"")}">
+   <div class="row"><div class="grow"><label>${t("date")}</label><input type="date" name="date" value="${pre.date||addDays(today(),1)}" min="${today()}" required></div>
+   <div class="grow"><label>${t("time")}</label><input type="time" name="time" value="${pre.time||""}"></div></div>
    <label>${t("planDays")}</label><select name="rep" id="plan-rep"><option value="once">${t("once")}</option><option value="daily">${t("everyDay")}</option><option value="wd">${t("pickDays")}</option></select>
    <div id="plan-wd" hidden>${wd}</div>
-   <div id="plan-until" hidden><label>${t("until")}</label><input type="date" name="until" value="${addDays(today(),7)}"></div>`,
+   <div id="plan-until" hidden><label>${t("until")}</label><input type="date" name="until" value="${pre.until||addDays(today(),28)}"></div>`,
    f=>{const title=f.get("title").trim(),time=f.get("time"),rep=f.get("rep"),start=f.get("date");
      let dates=[start];
      if(rep!=="once"){const until=f.get("until")||start,wds=f.getAll("wd").map(Number);dates=[];
@@ -500,6 +501,66 @@ function planDialog(){
      const made=dates.map(d=>({id:uid(),title,date:d,time,done:false}));S.tasks.push(...made);
      setTimeout(async()=>{for(const x of made)await gSaveTask(x)},0);toast(t("planned")+" ("+made.length+")")});
   const r=$("#plan-rep");r.onchange=()=>{$("#plan-wd").hidden=r.value!=="wd";$("#plan-until").hidden=r.value==="once"};
+  if(pre.rep){r.value=pre.rep;(pre.wds||[]).forEach(i=>{const c=document.querySelector(`#plan-wd input[value="${i}"]`);if(c)c.checked=true});r.onchange()}
+}
+/* ---------- voice → task (no AI: built-in speech + rule reader) ---------- */
+function parseSpoken(raw){
+  let s=" "+raw.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").toLowerCase()+" ";
+  const cut=re=>{s=s.replace(re," ")};
+  const out={heard:raw.trim(),rep:"once",wds:[]};
+  const WD=[["sunday","sun","الاحد","الحد","حد"],["monday","mon","الاتنين","الاثنين","اتنين"],["tuesday","tue","التلات","الثلاثاء","الثلاث","تلات"],["wednesday","wed","الاربع","الاربعاء","اربع"],["thursday","thu","الخميس","خميس"],["friday","fri","الجمع[هة]","جمع[هة]"],["saturday","sat","السبت","سبت"]];
+  const wdRe=i=>new RegExp("(?:^|\\s)(?:و|يوم\\s+|on\\s+|and\\s+)?("+WD[i].join("|")+")(?=\\s|,|$)");
+  // repeat
+  if(/(every ?day|daily|كل يوم|يوميا)/.test(s)){out.rep="daily";cut(/(every ?day|daily|كل يوم|يوميا)/)}
+  const every=/(every|كل)\s/.test(s);
+  const found=[];WD.forEach((w,i)=>{if(wdRe(i).test(s)){found.push(i);cut(wdRe(i))}});
+  if(every&&found.length&&out.rep!=="daily"){out.rep="wd";out.wds=found;cut(/(every|كل)\s/)}
+  // date
+  let date=null;
+  if(/(after tomorrow|day after tomorrow|بعد بكر[هة])/.test(s)){date=addDays(today(),2);cut(/(the day after tomorrow|day after tomorrow|after tomorrow|بعد بكر[هة])/)}
+  else if(/(tomorrow|بكر[هة])/.test(s)){date=addDays(today(),1);cut(/(tomorrow|بكر[هة])/)}
+  else if(/(today|tonight|النهارد[هة]|النهاردا|اليوم|الليلادي)/.test(s)){date=today();cut(/(today|tonight|النهارد[هة]|النهاردا|اليوم|الليلادي)/)}
+  let m=s.match(/(?:in|بعد)\s+(\d+)\s*(?:days?|ايام|يوم)/);if(m){date=addDays(today(),+m[1]);cut(m[0])}
+  const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,يناير:1,فبراير:2,مارس:3,ابريل:4,مايو:5,يونيو:6,يوليو:7,اغسطس:8,سبتمبر:9,اكتوبر:10,نوفمبر:11,ديسمبر:12};
+  m=s.match(/(\d{1,2})\s*(?:st|nd|rd|th)?\s*(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر)[a-z]*/);
+  if(m){const y=new Date().getFullYear();let k=y+"-"+pad(MON[m[2]])+"-"+pad(+m[1]);if(k<today())k=(y+1)+k.slice(4);
+    if(out.rep==="once")date=k; else out.until=k; cut(m[0])}
+  m=s.match(/(?:until|till|لحد|لغاي[هة])\s+(\d{1,2})[\/\-](\d{1,2})/);if(m){const y=new Date().getFullYear();out.until=y+"-"+pad(+m[2])+"-"+pad(+m[1]);cut(m[0])}
+  m=s.match(/(?:^|\s)(\d{1,2})\/(\d{1,2})(?=\s)/);if(m&&!date){const y=new Date().getFullYear();let k=y+"-"+pad(+m[2])+"-"+pad(+m[1]);if(k<today())k=(y+1)+k.slice(4);date=k;cut(m[0])}
+  if(!date&&found.length&&out.rep==="once"){let k=today();for(let i=1;i<=7;i++){k=addDays(today(),i);if(new Date(k+"T12:00:00").getDay()===found[0])break}date=k}
+  // time
+  const NUM={"واحد":1,"واحده":1,"اتنين":2,"اثنين":2,"تلاته":3,"ثلاثه":3,"اربعه":4,"خمسه":5,"سته":6,"سبعه":7,"تمانيه":8,"ثمانيه":8,"تسعه":9,"عشره":10,"حداشر":11,"اتناشر":12};
+  s=s.replace(/(?:^|\s)(?:ال)?(واحد[هة]?|اتنين|اثنين|تلات[هة]|ثلاث[هة]|اربع[هة]|خمس[هة]|ست[هة]|سبع[هة]|تماني[هة]|ثماني[هة]|تسع[هة]|عشر[هة]|حداشر|اتناشر)(?=\s)/g,(a,w)=>" "+NUM[w.replace(/ة/g,"ه")]+" ");
+  s=s.replace(/(?:^|\s)(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?=\s*(?:am|pm|o'?clock))/g,(a,w)=>" "+({one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12})[w]+" ");
+  const APM="am|pm|a\\.m\\.|p\\.m\\.|o'?clock|الصبح|صباحا|بالليل|مساء|مساءا|العصر|المغرب|بعد الضهر|بعد الظهر|الضهر|الظهر|الفجر";
+  const EXR="و\\s*نص|ونص|و\\s*ربع|وربع|الا\\s*ربع|and a half";
+  const tre=new RegExp("(at\\s+|الساع[هة]\\s*)?(\\d{1,2})(?:[:.](\\d{2}))?\\s*((?:"+EXR+")\\s*)?((?:"+APM+")(?=\\s|$))?\\s*((?:"+EXR+")(?=\\s|$))?","g");
+  for(const m of s.matchAll(tre)){
+    if(!(m[1]||m[3]||m[4]||m[5]||m[6]))continue;
+    let h=+m[2],mi=+(m[3]||0);const ex=((m[4]||"")+(m[6]||"")),ap=m[5]||"";
+    if(/الا/.test(ex)){h=h-1;mi=45} else if(/نص|half/.test(ex))mi=30; else if(/ربع/.test(ex))mi=15;
+    const pm=/pm|p\.m|بالليل|مساء|العصر|المغرب|الضهر|الظهر/.test(ap), am=/am|a\.m|الصبح|صباحا|الفجر/.test(ap);
+    if(pm&&h<12)h+=12; if(am&&h===12)h=0; if(!pm&&!am&&h>=1&&h<=7)h+=12;
+    if(h<24&&mi<60){out.time=pad(h)+":"+pad(mi);cut(m[0]);break}
+  }
+  // clean title
+  let ti=s.replace(/\b(remind me to|remind me|i need to|i have to|please|add|on|at|and|the|until|till)\b/g," ")
+    .replace(/(?:^|\s)(فكرني|افكرني|ذكرني|لازم|عايز|محتاج|ضيف|الساع[هة]|يوم|في|و|لحد)(?=\s)/g," ").replace(/\s+/g," ").trim();
+  out.title=ti?ti.charAt(0).toUpperCase()+ti.slice(1):raw.trim();
+  out.date=date||today(); if(out.date<today())out.date=today();
+  return out;
+}
+let rec=null;
+function startVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return toast(t("noMic"));
+  if(rec){try{rec.stop()}catch(e){}rec=null;return}
+  rec=new SR();rec.lang=S.lang==="ar"?"ar-EG":"en-US";rec.interimResults=false;rec.maxAlternatives=1;
+  const b=$("#mic-btn"); if(b){b.textContent="⏺ "+t("listening");b.classList.add("mango")}
+  rec.onresult=e=>{const txt=e.results[0][0].transcript;planDialog(parseSpoken(txt))};
+  rec.onerror=e=>toast("🎤 "+(e.error||"error"));
+  rec.onend=()=>{rec=null;const b=$("#mic-btn");if(b){b.textContent="🎤 "+t("speak");b.classList.remove("mango")}};
+  rec.start();
 }
 
 /* ---------- events ---------- */
@@ -509,7 +570,8 @@ function bind(){
     const nx={id:uid(),title:v,date:today(),time:$("#ntime").value,done:false};S.tasks.push(nx);save();render();toast(t("added"));scheduleNotifs();gSaveTask(nx)};
   document.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{const x=S.tasks.find(y=>y.id===b.dataset.tt);x.done=!x.done;x.doneAt=x.done?Date.now():null;
     if(x.done&&x.date<today())x.date=today(); save();render(); if(x.eventId)gSaveTask(x)});
-  const pb=$("#plan-btn"); if(pb) pb.onclick=planDialog;
+  const pb=$("#plan-btn"); if(pb) pb.onclick=()=>planDialog();
+  const mb=$("#mic-btn"); if(mb) mb.onclick=startVoice;
   document.querySelectorAll("[data-gc]").forEach(b=>b.onclick=()=>gConnect(false));
   document.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>gReady()?gPull().then(gPushPending):gConnect(true));
   document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{const k=b.dataset.cd;if(S.calDone[k])delete S.calDone[k];else S.calDone[k]=1;save();render()});
