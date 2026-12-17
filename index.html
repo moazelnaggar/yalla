@@ -10,6 +10,7 @@
 <meta name="description" content="Tasks, habits and progress with a coach who won't let you slack off. Works offline.">
 <title>Yalla – يلا</title>
 <link rel="manifest" href="manifest.webmanifest">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -144,7 +145,7 @@ function defaults(){
       {id:uid(),name:"Prayers",nameAr:"الصلوات",emoji:"🕌",target:5,log:{}},
       {id:uid(),name:"Reading",nameAr:"القراءة",emoji:"📖",target:1,log:{}},
       {id:uid(),name:"Exercise",nameAr:"رياضة",emoji:"🏋️",target:1,log:{}}
-    ],learn:[],jobs:[],best:0,coachSeed:0};
+    ],learn:[],jobs:[],best:0,coachSeed:0,gcal:{on:false},calEvents:[],calDone:{}};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){S=defaults()}
@@ -169,7 +170,7 @@ en:{today:"Today",habits:"Habits",learn:"Learning",jobs:"Jobs",progress:"Progres
  st:{todo:"Not started",applied:"Applied",approved:"Approved – pay!",paid:"Paid",studying:"Studying",done:"Done",rejected:"Rejected",interview:"Interview",offer:"Offer 🎉"},
  days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],offline:"Works offline ✔",about:"Your data stays on this phone. Download a backup now and then.",
  when:"When",dueIn:"due in",daysW:"days",dueToday:"due today",late:"late",added:"Added ✔",
- taskTitle:"Task",date:"Date",habitsEmpty:"No habits yet.",learnEmpty:"Add the courses you are taking.",jobsEmpty:"Track every application here."},
+ taskTitle:"Task",date:"Date",plan:"Plan ahead",planDays:"Which days?",once:"Just this date",everyDay:"Every day",pickDays:"Chosen weekdays",until:"Until",planned:"Planned ✔",gTitle:"Google Calendar",gConnect:"Connect Google Calendar",gSync:"Sync now",gSynced:"Synced",gNote:"Your calendar events show up here and timed tasks go to your calendar automatically (with a phone reminder).",gOff:"Disconnect",gFromCal:"From your calendar",gNeed:"Tap to sync calendar",gFail:"Could not reach Google – showing the last saved events",gNoEv:"No calendar events today.",habitsEmpty:"No habits yet.",learnEmpty:"Add the courses you are taking.",jobsEmpty:"Track every application here."},
 ar:{today:"النهارده",habits:"العادات",learn:"التعلّم",jobs:"الوظايف",progress:"التقدّم",settings:"الإعدادات",
  doneToday:"خلصانين النهارده",streak:"يوم ورا بعض",best:"أحسن رقم",addTask:"ضيف مهمة…",add:"ضيف",time:"الوقت",
  tasksFor:"مهام النهارده",noTasks:"لسه مفيش حاجة. ضيف مهمة واحدة تقدر تخلصها النهارده.",overdue:"متأخرة",
@@ -187,7 +188,7 @@ ar:{today:"النهارده",habits:"العادات",learn:"التعلّم",jobs
  st:{todo:"لسه",applied:"قدّمت",approved:"اتقبل – ادفع!",paid:"دفعت",studying:"بذاكر",done:"خلص",rejected:"اترفض",interview:"مقابلة",offer:"عرض 🎉"},
  days:["حد","اتنين","تلات","أربع","خميس","جمعة","سبت"],offline:"شغال من غير نت ✔",about:"بياناتك على الموبايل ده بس. نزّل نسخة احتياطية كل فترة.",
  when:"إمتى",dueIn:"فاضل",daysW:"يوم",dueToday:"النهارده آخر يوم",late:"متأخر",added:"اتضافت ✔",
- taskTitle:"المهمة",date:"التاريخ",habitsEmpty:"مفيش عادات لسه.",learnEmpty:"ضيف الكورسات اللي بتاخدها.",jobsEmpty:"سجّل كل تقديم هنا."}
+ taskTitle:"المهمة",date:"التاريخ",plan:"خطط لقدّام",planDays:"أنهي أيام؟",once:"التاريخ ده بس",everyDay:"كل يوم",pickDays:"أيام أختارها",until:"لحد",planned:"اتخططت ✔",gTitle:"جوجل كالندر",gConnect:"اربط جوجل كالندر",gSync:"زامن دلوقتي",gSynced:"اتزامن",gNote:"مواعيد الكالندر بتظهر هنا، والمهام اللي ليها وقت بتتضاف للكالندر لوحدها (مع تنبيه على الموبايل).",gOff:"فك الربط",gFromCal:"من الكالندر بتاعك",gNeed:"دوس عشان تزامن الكالندر",gFail:"مقدرتش أوصل لجوجل – دي آخر مواعيد محفوظة",gNoEv:"مفيش مواعيد في الكالندر النهارده.",habitsEmpty:"مفيش عادات لسه.",learnEmpty:"ضيف الكورسات اللي بتاخدها.",jobsEmpty:"سجّل كل تقديم هنا."}
 };
 const t=k=>T[S.lang][k]??T.en[k]??k;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -218,6 +219,7 @@ const today=()=>dkey();
 function dayScore(k){
   const tasks=S.tasks.filter(x=>x.date===k);
   let total=tasks.length, done=tasks.filter(x=>x.done).length;
+  calFor(k).forEach(ev=>{total++; if(S.calDone[ev.id+"|"+k])done++;});
   S.habits.forEach(h=>{total+=h.target;done+=Math.min(h.target,h.log[k]||0)});
   return {total,done,pct:total?Math.round(done*100/total):0};
 }
@@ -236,6 +238,64 @@ function coachLine(){
   if(st>=3) pool=pool.concat(L.streak);
   const line=pool[(S.coachSeed+new Date().getHours())%pool.length];
   return line.replaceAll("{n}",esc(n)).replaceAll("{s}",st);
+}
+
+
+/* ---------- Google Calendar sync ---------- */
+const GCLIENT="428364774899-s823tb0qstbgdrdjs90vjpjks7l0bn42.apps.googleusercontent.com";
+const GSCOPE="https://www.googleapis.com/auth/calendar.events";
+let gToken=null,gExp=0,gClient=null,gBusy=false;
+try{const x=JSON.parse(sessionStorage.getItem("yalla.gtok")||"null");if(x&&x.exp>Date.now()){gToken=x.t;gExp=x.exp}}catch(e){}
+S.calEvents=S.calEvents||[];S.calDone=S.calDone||{};S.gcal=S.gcal||{on:false};
+const evDate=ev=>(ev.start.date||ev.start.dateTime.slice(0,10));
+const evTime=ev=>ev.start.dateTime?new Date(ev.start.dateTime).toTimeString().slice(0,5):"";
+function calFor(k){return (S.calEvents||[]).filter(ev=>evDate(ev)===k && !S.tasks.some(x=>x.eventId===ev.id))}
+function gReady(){return gToken&&Date.now()<gExp-60000}
+function gInit(){
+  if(gClient||!window.google||!google.accounts||!google.accounts.oauth2||GCLIENT.startsWith("__"))return !!gClient;
+  gClient=google.accounts.oauth2.initTokenClient({client_id:GCLIENT,scope:GSCOPE,callback:r=>{
+    if(r&&r.access_token){gToken=r.access_token;gExp=Date.now()+(r.expires_in||3600)*1000;
+      try{sessionStorage.setItem("yalla.gtok",JSON.stringify({t:gToken,exp:gExp}))}catch(e){}
+      S.gcal.on=true;save();gPull().then(gPushPending)}
+  },error_callback:()=>{gBusy=false;render()}});
+  return true;
+}
+function gConnect(silent){ if(!gInit())return toast(t("gFail")); gClient.requestAccessToken({prompt:silent?"":(S.gcal.on?"":"consent")}); }
+async function gApi(path,opt={}){
+  const r=await fetch("https://www.googleapis.com/calendar/v3/"+path,Object.assign({},opt,{headers:Object.assign({"Authorization":"Bearer "+gToken,"Content-Type":"application/json"},opt.headers||{})}));
+  if(r.status===401){gToken=null;throw new Error("auth")}
+  if(!r.ok&&r.status!==204&&r.status!==410)throw new Error("http "+r.status);
+  return r.status===204?null:r.json().catch(()=>null);
+}
+async function gPull(){
+  if(!gReady())return;
+  const from=new Date(today()+"T00:00:00"),to=new Date(addDays(today(),8)+"T00:00:00");
+  try{const d=await gApi("calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=100&timeMin="+encodeURIComponent(from.toISOString())+"&timeMax="+encodeURIComponent(to.toISOString()));
+    S.calEvents=(d.items||[]).filter(e=>e.status!=="cancelled").map(e=>({id:e.id,summary:e.summary||"(no title)",start:e.start,htmlLink:e.htmlLink}));
+    S.gcal.last=Date.now();save();render();toast("📅 "+t("gSynced"))}
+  catch(e){toast(t("gFail"))}
+}
+function gEventBody(x){
+  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const st=new Date(x.date+"T"+x.time),en=new Date(st.getTime()+30*60000);
+  const iso=d=>dkey(d)+"T"+pad(d.getHours())+":"+pad(d.getMinutes())+":00";
+  return {summary:(x.done?"✅ ":"")+x.title,description:"Added by Yalla",start:{dateTime:iso(st),timeZone:tz},end:{dateTime:iso(en),timeZone:tz},
+    reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}};
+}
+async function gSaveTask(x){
+  if(!S.gcal.on||!gReady()||!x.time){if(S.gcal.on&&x.time)x.gPending=true;save();return}
+  try{
+    if(x.eventId){await gApi("calendars/primary/events/"+encodeURIComponent(x.eventId),{method:"PATCH",body:JSON.stringify(gEventBody(x))})}
+    else{const e=await gApi("calendars/primary/events",{method:"POST",body:JSON.stringify(gEventBody(x))});x.eventId=e.id}
+    delete x.gPending;save();
+  }catch(e){x.gPending=true;save()}
+}
+async function gDeleteTask(x){ if(x.eventId&&gReady()){try{await gApi("calendars/primary/events/"+encodeURIComponent(x.eventId),{method:"DELETE"})}catch(e){}} }
+async function gPushPending(){ for(const x of S.tasks.filter(y=>y.gPending||(y.time&&!y.eventId&&y.date>=today()))) await gSaveTask(x); }
+function calRow(ev,k){
+  const on=!!S.calDone[ev.id+"|"+k];
+  return `<div class="item ${on?"done":""}"><button class="check ${on?"on":""}" data-cd="${esc(ev.id)}|${k}" aria-label="done">${on?"✓":""}</button>
+   <div class="t"><div class="name">${esc(ev.summary)}</div><div class="small muted"><span class="tag">📅 ${evTime(ev)||"—"}</span></div></div></div>`;
 }
 
 /* ---------- UI helpers ---------- */
@@ -300,18 +360,26 @@ function viewToday(){
   const k=today();
   const late=S.tasks.filter(x=>!x.done&&x.date<k);
   const now=S.tasks.filter(x=>x.date===k).sort((a,b)=>(a.done-b.done)||(a.time||"99").localeCompare(b.time||"99"));
-  const soon=S.tasks.filter(x=>x.date>k).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
+  const soon=S.tasks.filter(x=>x.date>k).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")).slice(0,20);
   return `
   <div class="card"><form class="add" id="add-task">
     <input type="text" id="nt" placeholder="${t("addTask")}" aria-label="${t("addTask")}" required>
     <input type="time" id="ntime" aria-label="${t("time")}">
-    <button class="btn mango">${t("add")}</button></form></div>
+    <button class="btn mango">${t("add")}</button><button type="button" class="btn ghost" id="plan-btn">📆 ${t("plan")}</button></form></div>
+  ${calSection(k)}
   ${late.length?`<h2>⏰ ${t("overdue")}</h2><div class="card">${late.map(taskRow).join("")}</div>`:""}
   <h2>${t("tasksFor")}</h2>
   <div class="card">${now.length?now.map(taskRow).join(""):`<div class="empty">${t("noTasks")}</div>`}</div>
   <h2>${t("habitsToday")}</h2>
   <div class="card">${S.habits.length?S.habits.map(habitRow).join(""):`<div class="empty">${t("habitsEmpty")}</div>`}</div>
   ${soon.length?`<h2>${t("later")}</h2><div class="card">${soon.map(taskRow).join("")}</div>`:""}`;
+}
+function calSection(k){
+  if(GCLIENT.startsWith("__"))return "";
+  if(!S.gcal.on) return `<div class="card" style="margin-top:12px"><b>📅 ${t("gTitle")}</b><p class="small muted" style="margin:4px 0 10px">${t("gNote")}</p><button class="btn mango" data-gc="1">${t("gConnect")}</button></div>`;
+  const evs=calFor(k);
+  return `<h2 class="row" style="justify-content:space-between">📅 ${t("gFromCal")} <button class="chip" data-gs="1">🔄 ${gReady()?t("gSync"):t("gNeed")}</button></h2>
+  <div class="card">${evs.length?evs.map(e=>calRow(e,k)).join(""):`<div class="empty">${t("gNoEv")}</div>`}</div>`;
 }
 function habitRow(h){
   const c=h.log[today()]||0,nm=S.lang==="ar"&&h.nameAr?h.nameAr:h.name;
@@ -355,6 +423,7 @@ function viewSettings(){
    <label class="small muted" for="s-name">${t("yourName")}</label><input id="s-name" value="${esc(S.name)}" style="width:100%">
    <label class="small muted" for="s-goal" style="display:block;margin-top:10px">${t("goal")}</label><input id="s-goal" type="number" min="10" max="100" step="5" value="${S.goal}" style="width:100%">
   </div>
+  ${GCLIENT.startsWith("__")?"":`<h2>📅 ${t("gTitle")}</h2><div class="card"><p class="small muted" style="margin-top:0">${t("gNote")}</p>${S.gcal.on?`<div class="row"><button class="btn" data-gs="1">🔄 ${t("gSync")}</button><button class="btn ghost" id="g-off">${t("gOff")}</button></div>`:`<button class="btn mango" data-gc="1">${t("gConnect")}</button>`}</div>`}
   <h2>${t("notif")}</h2><div class="card"><p class="small muted" style="margin-top:0">${t("notifNote")}</p><button class="btn" id="s-notif">${t("notifOn")}</button></div>
   <h2>${t("backup")}</h2><div class="card"><p class="small muted" style="margin-top:0">${t("about")}</p>
    <div class="row"><button class="btn" id="s-exp">${t("exportB")}</button>
@@ -387,8 +456,8 @@ function editTask(x){
    <div class="row"><div class="grow"><label>${t("date")}</label><input type="date" name="date" value="${x.date}" required></div>
    <div class="grow"><label>${t("time")}</label><input type="time" name="time" value="${x.time||""}"></div></div>
    <p><a href="${gcalLink(x.title,x.date,x.time)}" target="_blank" rel="noopener">📅 ${t("calendar")}</a></p>`,
-   f=>{x.title=f.get("title").trim();x.date=f.get("date");x.time=f.get("time")},
-   ()=>{S.tasks=S.tasks.filter(y=>y!==x)});
+   f=>{x.title=f.get("title").trim();x.date=f.get("date");x.time=f.get("time");setTimeout(()=>gSaveTask(x),0)},
+   ()=>{gDeleteTask(x);S.tasks=S.tasks.filter(y=>y!==x)});
 }
 function editHabit(h){
   const isNew=!h; h=h||{id:uid(),name:"",nameAr:"",emoji:"⭐",target:1,log:{}};
@@ -415,13 +484,36 @@ function editItem(kind,x){
    isNew?null:()=>{S[kind]=S[kind].filter(y=>y!==x)});
 }
 
+function planDialog(){
+  const wd=t("days").map((d,i)=>`<label style="display:inline-flex;gap:4px;align-items:center;margin:4px 8px 0 0;color:var(--ink)"><input type="checkbox" name="wd" value="${i}" style="width:auto">${d}</label>`).join("");
+  openDialog(`<h3 style="margin:0">📆 ${t("plan")}</h3>
+   <label>${t("taskTitle")}</label><input name="title" required>
+   <div class="row"><div class="grow"><label>${t("date")}</label><input type="date" name="date" value="${addDays(today(),1)}" min="${today()}" required></div>
+   <div class="grow"><label>${t("time")}</label><input type="time" name="time"></div></div>
+   <label>${t("planDays")}</label><select name="rep" id="plan-rep"><option value="once">${t("once")}</option><option value="daily">${t("everyDay")}</option><option value="wd">${t("pickDays")}</option></select>
+   <div id="plan-wd" hidden>${wd}</div>
+   <div id="plan-until" hidden><label>${t("until")}</label><input type="date" name="until" value="${addDays(today(),7)}"></div>`,
+   f=>{const title=f.get("title").trim(),time=f.get("time"),rep=f.get("rep"),start=f.get("date");
+     let dates=[start];
+     if(rep!=="once"){const until=f.get("until")||start,wds=f.getAll("wd").map(Number);dates=[];
+       for(let k=start,i=0;k<=until&&i<370;k=addDays(k,1),i++){const d=new Date(k+"T12:00:00").getDay();if(rep==="daily"||wds.includes(d))dates.push(k)}}
+     const made=dates.map(d=>({id:uid(),title,date:d,time,done:false}));S.tasks.push(...made);
+     setTimeout(async()=>{for(const x of made)await gSaveTask(x)},0);toast(t("planned")+" ("+made.length+")")});
+  const r=$("#plan-rep");r.onchange=()=>{$("#plan-wd").hidden=r.value!=="wd";$("#plan-until").hidden=r.value==="once"};
+}
+
 /* ---------- events ---------- */
 function bind(){
   const f=$("#add-task");
   if(f) f.onsubmit=e=>{e.preventDefault();const v=$("#nt").value.trim();if(!v)return;
-    S.tasks.push({id:uid(),title:v,date:today(),time:$("#ntime").value,done:false});save();render();toast(t("added"));scheduleNotifs()};
+    const nx={id:uid(),title:v,date:today(),time:$("#ntime").value,done:false};S.tasks.push(nx);save();render();toast(t("added"));scheduleNotifs();gSaveTask(nx)};
   document.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{const x=S.tasks.find(y=>y.id===b.dataset.tt);x.done=!x.done;x.doneAt=x.done?Date.now():null;
-    if(x.done&&x.date<today())x.date=today(); save();render()});
+    if(x.done&&x.date<today())x.date=today(); save();render(); if(x.eventId)gSaveTask(x)});
+  const pb=$("#plan-btn"); if(pb) pb.onclick=planDialog;
+  document.querySelectorAll("[data-gc]").forEach(b=>b.onclick=()=>gConnect(false));
+  document.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>gReady()?gPull().then(gPushPending):gConnect(true));
+  document.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{const k=b.dataset.cd;if(S.calDone[k])delete S.calDone[k];else S.calDone[k]=1;save();render()});
+  const go=$("#g-off"); if(go) go.onclick=()=>{S.gcal={on:false};S.calEvents=[];gToken=null;try{sessionStorage.removeItem("yalla.gtok")}catch(e){};save();render()};
   document.querySelectorAll("[data-te]").forEach(b=>b.onclick=()=>editTask(S.tasks.find(y=>y.id===b.dataset.te)));
   document.querySelectorAll("[data-hd]").forEach(b=>b.onclick=()=>{const h=S.habits.find(y=>y.id===b.dataset.hd),i=+b.dataset.i,k=today(),c=h.log[k]||0;
     h.log[k]=(i<c)?i:i+1; if(!h.log[k])delete h.log[k]; save();render()});
@@ -480,6 +572,9 @@ let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();rende
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();scheduleNotifs()}});
 
 render();scheduleNotifs();
+// auto-sync when opened (silent if Google remembers the consent)
+window.addEventListener("load",()=>{let n=0;const iv=setInterval(()=>{n++;if(gInit()||n>20){clearInterval(iv);
+  if(S.gcal.on&&navigator.onLine){ if(gReady())gPull().then(gPushPending); else try{gConnect(true)}catch(e){} }}},300)});
 </script>
 </body>
 </html>
