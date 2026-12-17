@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' blob: data: https://*.googleusercontent.com; connect-src 'self' https://www.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#12324A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -110,6 +112,46 @@ dialog input,dialog select,dialog textarea{width:100%}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}
 .check.on,.dot.on{animation:pop .25s ease}
 [dir=rtl] .bar i{border-radius:8px 8px 4px 4px}
+
+/* ===== v5: themes & vibes ===== */
+:root{--hero1:#12324A;--hero2:#1C4766;--accent:#F4A62A;--accent-ink:#12324A;--deco:""}
+header.top{background:linear-gradient(135deg,var(--hero1),var(--hero2));position:relative;overflow:hidden}
+header.top:after{content:var(--deco);position:absolute;inset-inline-end:-6px;top:6px;font-size:4.6rem;opacity:.16;pointer-events:none;transform:rotate(-12deg)}
+.ring circle:nth-child(2){stroke:var(--accent)}
+.btn.mango,.dot.on,.s-offer{background:var(--accent);color:var(--accent-ink)}
+.bar.today i{background:var(--accent)}
+.coach b{color:var(--hero2)}
+.check{transition:transform .15s}
+.check:active,.dot:active{transform:scale(.88)}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.theme-btn{border:2px solid var(--line);border-radius:14px;padding:10px 6px;background:#fff;font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:4px}
+.theme-btn .sw{width:100%;height:26px;border-radius:8px}
+.theme-btn[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.album figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--mint);aspect-ratio:1}
+.album img{width:100%;height:100%;object-fit:cover;display:block}
+.album figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.68rem;padding:14px 6px 4px;line-height:1.2}
+.album-day{margin:14px 2px 6px;font-weight:700;font-size:.9rem}
+.photo-big{width:100%;border-radius:12px;display:block}
+.has-photo{position:relative}
+.thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;flex:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#fx i{position:absolute;top:-40px;font-style:normal;animation:fall linear forwards;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg)}}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:8}
+#burst i{position:absolute;left:50%;top:40%;font-style:normal;font-size:1.4rem;animation:burst 1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){#fx,#burst{display:none}}
+[data-theme=winter]{--hero1:#1E3A5F;--hero2:#4C7AA8;--accent:#9FD3F5;--accent-ink:#0E2238;--paper:#F2F7FB;--mint:#E1EEF8;--deco:"❄️"}
+[data-theme=summer]{--hero1:#0F6E7A;--hero2:#1BA3A0;--accent:#FFC23D;--accent-ink:#173A3F;--paper:#FFFBF2;--mint:#E2F5F2;--deco:"🌴"}
+[data-theme=christmas]{--hero1:#7A1E26;--hero2:#1F5C3A;--accent:#F2C14E;--accent-ink:#3A0E12;--paper:#FBF7F2;--mint:#E7F1EA;--deco:"🎄"}
+[data-theme=newyear]{--hero1:#1B1340;--hero2:#4A2C8F;--accent:#E8C468;--accent-ink:#1B1340;--paper:#F6F4FB;--mint:#ECE7F8;--deco:"🎆"}
+[data-theme=ramadan]{--hero1:#1B2A4E;--hero2:#3E3A7A;--accent:#E9B949;--accent-ink:#1B2A4E;--paper:#F8F6F0;--mint:#ECE9F5;--deco:"🌙"}
+[data-theme=eid]{--hero1:#0E6B5C;--hero2:#2B9A7F;--accent:#F7C948;--accent-ink:#0B3D35;--paper:#F4FBF8;--mint:#DDF3EA;--deco:"🎉"}
+[data-theme=adha]{--hero1:#5B3A1E;--hero2:#9C6B30;--accent:#F2D27A;--accent-ink:#3B240F;--paper:#FBF8F2;--mint:#F2EADB;--deco:"🐑"}
+[data-theme=halloween]{--hero1:#1C1426;--hero2:#4B2A57;--accent:#FF8A1E;--accent-ink:#1C1426;--paper:#F7F4F8;--mint:#EEE6F1;--deco:"🎃"}
+[data-theme=spring]{--hero1:#2F6B3A;--hero2:#69A65B;--accent:#F49AC2;--accent-ink:#2B1A24;--paper:#F7FBF4;--mint:#E5F3DF;--deco:"🌸"}
+[data-theme=night]{--hero1:#0B1220;--hero2:#1E2A44;--accent:#7CD4C4;--accent-ink:#0B1220;--deco:"✨"}
 </style>
 </head>
 <body>
@@ -129,6 +171,7 @@ dialog input,dialog select,dialog textarea{width:100%}
 <nav class="tabs" aria-label="Sections"><div class="in" id="tabs"></div></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
 <dialog id="dlg"><form method="dialog" id="dlg-form"></form></dialog>
 
 <script>
@@ -145,10 +188,10 @@ function defaults(){
       {id:uid(),name:"Prayers",nameAr:"الصلوات",emoji:"🕌",target:5,log:{}},
       {id:uid(),name:"Reading",nameAr:"القراءة",emoji:"📖",target:1,log:{}},
       {id:uid(),name:"Exercise",nameAr:"رياضة",emoji:"🏋️",target:1,log:{}}
-    ],learn:[],jobs:[],best:0,coachSeed:0,gcal:{on:false},calEvents:[],calDone:{}};
+    ],learn:[],jobs:[],best:0,coachSeed:0,gcal:{on:false},calEvents:[],calDone:{},theme:"auto"};
 }
 let S;
-try{S=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){S=defaults()}
+try{const raw=JSON.parse(localStorage.getItem(KEY));S=raw?Object.assign(defaults(),raw):defaults()}catch(e){S=defaults()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(t("saveFail"))}};
 
 /* ---------- i18n ---------- */
@@ -170,7 +213,7 @@ en:{today:"Today",habits:"Habits",learn:"Learning",jobs:"Jobs",progress:"Progres
  st:{todo:"Not started",applied:"Applied",approved:"Approved – pay!",paid:"Paid",studying:"Studying",done:"Done",rejected:"Rejected",interview:"Interview",offer:"Offer 🎉"},
  days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],offline:"Works offline ✔",about:"Your data stays on this phone. Download a backup now and then.",
  when:"When",dueIn:"due in",daysW:"days",dueToday:"due today",late:"late",added:"Added ✔",
- taskTitle:"Task",date:"Date",speak:"Speak",listening:"Listening… speak now",noMic:"Voice typing isn't supported in this browser. Use Chrome.",heard:"I heard",plan:"Plan ahead",planDays:"Which days?",once:"Just this date",everyDay:"Every day",pickDays:"Chosen weekdays",until:"Until",planned:"Planned ✔",gTitle:"Google Calendar",gConnect:"Connect Google Calendar",gSync:"Sync now",gSynced:"Synced",gNote:"Your calendar events show up here and timed tasks go to your calendar automatically (with a phone reminder).",gOff:"Disconnect",gFromCal:"From your calendar",gNeed:"Tap to sync calendar",gFail:"Could not reach Google – showing the last saved events",gNoEv:"No calendar events today.",habitsEmpty:"No habits yet.",learnEmpty:"Add the courses you are taking.",jobsEmpty:"Track every application here."},
+ taskTitle:"Task",date:"Date",move:"Move",moveTo:"Move to…",toToday:"Today",toTomorrow:"Tomorrow",pickDate:"Pick a date",moveAllToday:"Move all to today",moved:"Moved ✔",photo:"Photo",addPhoto:"Add a photo proof 📸",album:"Your album",albumEmpty:"No photos yet. Tick a task and add a photo to remember it.",photoSaved:"Photo saved 📸",delPhoto:"Delete photo",theme:"Theme",themeAuto:"Automatic (by season & occasion)",photos:"photos",speak:"Speak",listening:"Listening… speak now",noMic:"Voice typing isn't supported in this browser. Use Chrome.",heard:"I heard",plan:"Plan ahead",planDays:"Which days?",once:"Just this date",everyDay:"Every day",pickDays:"Chosen weekdays",until:"Until",planned:"Planned ✔",gTitle:"Google Calendar",gConnect:"Connect Google Calendar",gSync:"Sync now",gSynced:"Synced",gNote:"Your calendar events show up here and timed tasks go to your calendar automatically (with a phone reminder).",gOff:"Disconnect",gFromCal:"From your calendar",gNeed:"Tap to sync calendar",gFail:"Could not reach Google – showing the last saved events",gNoEv:"No calendar events today.",habitsEmpty:"No habits yet.",learnEmpty:"Add the courses you are taking.",jobsEmpty:"Track every application here."},
 ar:{today:"النهارده",habits:"العادات",learn:"التعلّم",jobs:"الوظايف",progress:"التقدّم",settings:"الإعدادات",
  doneToday:"خلصانين النهارده",streak:"يوم ورا بعض",best:"أحسن رقم",addTask:"ضيف مهمة…",add:"ضيف",time:"الوقت",
  tasksFor:"مهام النهارده",noTasks:"لسه مفيش حاجة. ضيف مهمة واحدة تقدر تخلصها النهارده.",overdue:"متأخرة",
@@ -188,7 +231,7 @@ ar:{today:"النهارده",habits:"العادات",learn:"التعلّم",jobs
  st:{todo:"لسه",applied:"قدّمت",approved:"اتقبل – ادفع!",paid:"دفعت",studying:"بذاكر",done:"خلص",rejected:"اترفض",interview:"مقابلة",offer:"عرض 🎉"},
  days:["حد","اتنين","تلات","أربع","خميس","جمعة","سبت"],offline:"شغال من غير نت ✔",about:"بياناتك على الموبايل ده بس. نزّل نسخة احتياطية كل فترة.",
  when:"إمتى",dueIn:"فاضل",daysW:"يوم",dueToday:"النهارده آخر يوم",late:"متأخر",added:"اتضافت ✔",
- taskTitle:"المهمة",date:"التاريخ",speak:"اتكلم",listening:"بسمعك… اتكلم",noMic:"الكتابة بالصوت مش متاحة في المتصفح ده. استخدم كروم.",heard:"سمعت",plan:"خطط لقدّام",planDays:"أنهي أيام؟",once:"التاريخ ده بس",everyDay:"كل يوم",pickDays:"أيام أختارها",until:"لحد",planned:"اتخططت ✔",gTitle:"جوجل كالندر",gConnect:"اربط جوجل كالندر",gSync:"زامن دلوقتي",gSynced:"اتزامن",gNote:"مواعيد الكالندر بتظهر هنا، والمهام اللي ليها وقت بتتضاف للكالندر لوحدها (مع تنبيه على الموبايل).",gOff:"فك الربط",gFromCal:"من الكالندر بتاعك",gNeed:"دوس عشان تزامن الكالندر",gFail:"مقدرتش أوصل لجوجل – دي آخر مواعيد محفوظة",gNoEv:"مفيش مواعيد في الكالندر النهارده.",habitsEmpty:"مفيش عادات لسه.",learnEmpty:"ضيف الكورسات اللي بتاخدها.",jobsEmpty:"سجّل كل تقديم هنا."}
+ taskTitle:"المهمة",date:"التاريخ",move:"انقل",moveTo:"انقلها لـ…",toToday:"النهارده",toTomorrow:"بكرة",pickDate:"اختار يوم",moveAllToday:"انقل الكل للنهارده",moved:"اتنقلت ✔",photo:"صورة",addPhoto:"ضيف صورة إثبات 📸",album:"ألبومك",albumEmpty:"لسه مفيش صور. خلّص مهمة وضيف صورة تفكرك بيها.",photoSaved:"الصورة اتحفظت 📸",delPhoto:"امسح الصورة",theme:"الشكل",themeAuto:"تلقائي (حسب الموسم والمناسبة)",photos:"صورة",speak:"اتكلم",listening:"بسمعك… اتكلم",noMic:"الكتابة بالصوت مش متاحة في المتصفح ده. استخدم كروم.",heard:"سمعت",plan:"خطط لقدّام",planDays:"أنهي أيام؟",once:"التاريخ ده بس",everyDay:"كل يوم",pickDays:"أيام أختارها",until:"لحد",planned:"اتخططت ✔",gTitle:"جوجل كالندر",gConnect:"اربط جوجل كالندر",gSync:"زامن دلوقتي",gSynced:"اتزامن",gNote:"مواعيد الكالندر بتظهر هنا، والمهام اللي ليها وقت بتتضاف للكالندر لوحدها (مع تنبيه على الموبايل).",gOff:"فك الربط",gFromCal:"من الكالندر بتاعك",gNeed:"دوس عشان تزامن الكالندر",gFail:"مقدرتش أوصل لجوجل – دي آخر مواعيد محفوظة",gNoEv:"مفيش مواعيد في الكالندر النهارده.",habitsEmpty:"مفيش عادات لسه.",learnEmpty:"ضيف الكورسات اللي بتاخدها.",jobsEmpty:"سجّل كل تقديم هنا."}
 };
 const t=k=>T[S.lang][k]??T.en[k]??k;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -236,6 +279,9 @@ function coachLine(){
   let pool=sc.pct>=100?L.full:sc.pct>=75?L.high:sc.pct>=45?L.mid:sc.pct>0?L.low:L.zero;
   if(late&&sc.pct<75) pool=pool.concat(L.late);
   if(st>=3) pool=pool.concat(L.streak);
+  const TL={en:{ramadan:["Ramadan Kareem, {n} 🌙 Fasting AND finishing tasks? Legend.","Iftar is in a few hours. Earn it, {n} 🌙"],eid:["Eid Mubarak, {n}! 🎉 Even on Eid, one small task won't hurt.","Kahk first, tasks second… but tasks, {n} 😄"],adha:["Eid Mubarak, {n} 🐑 The sheep is busy, you have tasks."],christmas:["Ho ho ho, {n} 🎄 Santa checks your to-do list too."],newyear:["New year, new streak, {n} 🎆 Don't start it at zero."],halloween:["Boo! 🎃 The scariest thing here is your overdue list, {n}."],winter:["Cold outside, {n} ❄️ Warm up with one quick task."],summer:["It's hot, {n} ☀️ Finish the task before the AC wins."],spring:["Spring vibes, {n} 🌸 Fresh start, fresh tasks."]},
+   ar:{ramadan:["رمضان كريم يا {n} 🌙 صايم وبتخلّص مهام؟ أسطورة.","فاضل كام ساعة على الفطار. استحقه يا {n} 🌙"],eid:["كل سنة وانت طيب يا {n}! 🎉 حتى في العيد، مهمة صغيرة مش هتضر.","الكحك الأول، المهام بعدين… بس المهام يا {n} 😄"],adha:["عيد أضحى مبارك يا {n} 🐑 الخروف مشغول، وانت عندك مهام."],christmas:["هو هو هو يا {n} 🎄 بابا نويل بيراجع المهام بتاعتك برضه."],newyear:["سنة جديدة، سلسلة جديدة يا {n} 🎆 ما تبدأهاش من الصفر."],halloween:["بووو! 🎃 أكتر حاجة مرعبة هنا هي المهام المتأخرة يا {n}."],winter:["الدنيا برد يا {n} ❄️ دفّي نفسك بمهمة سريعة."],summer:["حر نار يا {n} ☀️ خلّص المهمة قبل ما التكييف يكسب."],spring:["جو ربيع يا {n} 🌸 بداية جديدة ومهام جديدة."]}};
+  const tl=(TL[S.lang]||TL.en)[curTheme()]; if(tl) pool=pool.concat(tl);
   const line=pool[(S.coachSeed+new Date().getHours())%pool.length];
   return line.replaceAll("{n}",esc(n)).replaceAll("{s}",st);
 }
@@ -298,6 +344,94 @@ function calRow(ev,k){
    <div class="t"><div class="name">${esc(ev.summary)}</div><div class="small muted"><span class="tag">📅 ${evTime(ev)||"—"}</span></div></div></div>`;
 }
 
+/* ---------- themes ---------- */
+const THEMES={classic:["Classic","كلاسيك","⚡"],winter:["Winter","شتا","❄️"],spring:["Spring","ربيع","🌸"],summer:["Summer","صيف","🌴"],
+ ramadan:["Ramadan","رمضان","🌙"],eid:["Eid al-Fitr","عيد الفطر","🎉"],adha:["Eid al-Adha","عيد الأضحى","🐑"],
+ christmas:["Christmas","الكريسماس","🎄"],newyear:["New Year","رأس السنة","🎆"],halloween:["Halloween","الهالوين","🎃"],night:["Night","ليل","✨"]};
+const FX={winter:"❄️",christmas:"❄️",ramadan:"✨",eid:"🎈",adha:"✨",newyear:"✨",halloween:"🦇",spring:"🌸",summer:"☀️"};
+function hijri(){try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric",day:"numeric"}).formatToParts(new Date());
+  return {m:+f.find(x=>x.type==="month").value,d:+f.find(x=>x.type==="day").value}}catch(e){return null}}
+function autoTheme(){
+  const h=hijri(); if(h){ if(h.m===9)return "ramadan"; if(h.m===10&&h.d<=3)return "eid"; if(h.m===12&&h.d>=9&&h.d<=13)return "adha"; }
+  const d=new Date(),m=d.getMonth()+1,day=d.getDate();
+  if((m===12&&day>=30)||(m===1&&day<=2))return "newyear";
+  if(m===12&&day>=18)return "christmas";
+  if(m===10&&day>=24)return "halloween";
+  if(m===12||m<=2)return "winter"; if(m<=5)return "spring"; if(m<=8)return "summer"; return "classic";
+}
+const curTheme=()=>S.theme&&S.theme!=="auto"?S.theme:autoTheme();
+function applyTheme(){
+  const th=curTheme();document.documentElement.dataset.theme=th;
+  const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=getComputedStyle(document.documentElement).getPropertyValue("--hero1").trim()||"#12324A";
+  let fx=document.getElementById("fx");if(!fx){fx=document.createElement("div");fx.id="fx";fx.setAttribute("aria-hidden","true");document.body.appendChild(fx)}
+  fx.innerHTML="";const e=FX[th];if(!e||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<14;i++){const it=document.createElement("i");it.textContent=e;it.style.left=Math.random()*100+"%";it.style.fontSize=(10+Math.random()*14)+"px";
+    it.style.animationDuration=(7+Math.random()*9)+"s";it.style.animationDelay=(Math.random()*6)+"s";fx.appendChild(it)}
+  setTimeout(()=>{if(fx)fx.innerHTML=""},16000);
+}
+function burst(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let b=document.getElementById("burst");if(!b){b=document.createElement("div");b.id="burst";b.setAttribute("aria-hidden","true");document.body.appendChild(b)}
+  b.innerHTML="";const set=["🎉","⭐","✨",THEMES[curTheme()][2]];
+  for(let i=0;i<18;i++){const it=document.createElement("i");it.textContent=set[i%set.length];const a=Math.random()*Math.PI*2,r=120+Math.random()*120;
+    it.style.setProperty("--x",Math.cos(a)*r+"px");it.style.setProperty("--y",Math.sin(a)*r+"px");b.appendChild(it)}
+  setTimeout(()=>{b.innerHTML=""},1100);
+}
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* ---------- photos (kept on this phone only, IndexedDB) ---------- */
+const PDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((ok,no)=>{const r=indexedDB.open("yalla-photos",1);
+  r.onupgradeneeded=()=>{const st=r.result.createObjectStore("p",{keyPath:"id"});st.createIndex("task","taskId")};r.onsuccess=()=>{this.db=r.result;ok(this.db)};r.onerror=()=>no(r.error)})},
+  async tx(mode){const d=await this.open();return d.transaction("p",mode).objectStore("p")},
+  async put(o){const st=await this.tx("readwrite");return new Promise((ok,no)=>{const r=st.put(o);r.onsuccess=ok;r.onerror=()=>no(r.error)})},
+  async all(){const st=await this.tx("readonly");return new Promise((ok,no)=>{const r=st.getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>no(r.error)})},
+  async del(id){const st=await this.tx("readwrite");return new Promise(ok=>{const r=st.delete(id);r.onsuccess=ok;r.onerror=ok})}};
+const urlCache={};const photoURL=p=>urlCache[p.id]||(urlCache[p.id]=URL.createObjectURL(p.blob));
+async function shrink(file){
+  if(!/^image\//.test(file.type))throw new Error("type");
+  const img=await new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{ok(i)};i.onerror=no;i.src=u});
+  const max=1280,sc=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return await new Promise(ok=>c.toBlob(ok,"image/jpeg",.8));   // re-encoding also strips location/EXIF data
+}
+let photoFor=null;
+function askPhoto(taskId){photoFor=taskId;const i=$("#cam");i.value="";i.click()}
+async function onPhoto(e){
+  const f=e.target.files&&e.target.files[0];if(!f||!photoFor)return;
+  try{const blob=await shrink(f);const x=S.tasks.find(y=>y.id===photoFor)||{title:"",date:today()};
+    await PDB.put({id:uid(),taskId:photoFor,title:x.title,date:x.doneDate||today(),at:Date.now(),blob});
+    x.photos=(x.photos||0)+1;save();toast(t("photoSaved"));render()}catch(err){toast("✖ "+t("photo"))}
+}
+
+/* ---------- moving tasks ---------- */
+function moveTask(x,to){x.date=to;delete x.eventId_old;save();render();toast(t("moved"));if(x.eventId||x.time)gSaveTask(x)}
+function moveDialog(x){
+  openDialog(`<h3 style="margin:0">➡️ ${t("moveTo")}</h3><p class="small muted">${esc(x.title)}</p>
+   <div class="row"><button type="button" class="btn" id="mv-today">${t("toToday")}</button><button type="button" class="btn" id="mv-tom">${t("toTomorrow")}</button></div>
+   <label>${t("pickDate")}</label><input type="date" name="d" min="${today()}" value="${addDays(today(),1)}">`,
+   f=>{const d=f.get("d");if(d)moveTask(x,d)});
+  $("#mv-today").onclick=()=>{$("#dlg").close();moveTask(x,today())};
+  $("#mv-tom").onclick=()=>{$("#dlg").close();moveTask(x,addDays(today(),1))};
+}
+
+/* ---------- safety: clean any data that comes from a backup file ---------- */
+const okId=v=>typeof v==="string"&&/^[A-Za-z0-9_\-]{1,40}$/.test(v)?v:uid();
+const okStr=(v,n=300)=>typeof v==="string"?v.slice(0,n):"";
+const okDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";
+const okTime=v=>typeof v==="string"&&/^\d{2}:\d{2}$/.test(v)?v:"";
+function sanitizeState(d){
+  const o=defaults();
+  o.lang=d.lang==="ar"?"ar":"en";o.name=okStr(d.name,40);o.goal=Math.max(10,Math.min(100,+d.goal||70));
+  o.theme=(d.theme==="auto"||THEMES[d.theme])?d.theme:"auto";o.best=Math.max(0,+d.best||0);o.coachSeed=+d.coachSeed||0;
+  o.tasks=(Array.isArray(d.tasks)?d.tasks:[]).slice(0,5000).map(x=>({id:okId(x.id),title:okStr(x.title,200),date:okDate(x.date)||today(),time:okTime(x.time),done:!!x.done,doneDate:okDate(x.doneDate),photos:Math.max(0,+x.photos||0),...(typeof x.eventId==="string"&&/^[a-z0-9_]{5,1024}$/.test(x.eventId)?{eventId:x.eventId}:{})})).filter(x=>x.title);
+  o.habits=(Array.isArray(d.habits)?d.habits:[]).slice(0,50).map(h=>{const log={};if(h.log&&typeof h.log==="object")for(const k in h.log)if(okDate(k))log[k]=Math.max(0,Math.min(10,+h.log[k]||0));
+    return {id:okId(h.id),name:okStr(h.name,60),nameAr:okStr(h.nameAr,60),emoji:okStr(h.emoji,8)||"⭐",target:Math.max(1,Math.min(10,+h.target||1)),log}}).filter(h=>h.name||h.nameAr);
+  const clean=(arr,sts,keys)=>(Array.isArray(arr)?arr:[]).slice(0,300).map(x=>{const y={id:okId(x.id),status:sts.includes(x.status)?x.status:sts[0],deadline:okDate(x.deadline)};keys.forEach(k=>y[k]=okStr(x[k],300));return y});
+  o.learn=clean(d.learn,["todo","applied","approved","paid","studying","done","rejected"],["name","next","notes"]).filter(x=>x.name);
+  o.jobs=clean(d.jobs,["todo","applied","interview","offer","rejected"],["org","role","next","notes"]).filter(x=>x.org);
+  o.calDone={};o.calEvents=[];o.gcal={on:false};
+  return o;
+}
+
 /* ---------- UI helpers ---------- */
 const $=s=>document.querySelector(s);
 let tab="today";
@@ -352,7 +486,8 @@ function taskRow(x){
     <button class="check ${x.done?"on":""}" data-tt="${x.id}" aria-label="done">${x.done?"✓":""}</button>
     <div class="t"><div class="name">${esc(x.title)}</div>
       <div class="small muted">${x.time?`<span class="tag">🕒 ${x.time}</span>`:""}${late?`<span class="tag late">${t("overdue")} · ${shortDate(x.date)}</span>`:x.date!==today()?`<span class="tag">${shortDate(x.date)}</span>`:""}</div></div>
-    <a class="icon-btn" href="${gcalLink(x.title,x.date,x.time)}" target="_blank" rel="noopener" title="${t("calendar")}" aria-label="${t("calendar")}">📅</a>
+    ${x.done?`<button class="icon-btn" data-ph="${x.id}" title="${t("addPhoto")}" aria-label="${t("addPhoto")}">${x.photos?"📸"+x.photos:"📷"}</button>`:`<button class="icon-btn" data-mv="${x.id}" title="${t("move")}" aria-label="${t("move")}">➡️</button>`}
+    <a class="icon-btn" href="${gcalLink(x.title,x.date,x.time)}" target="_blank" rel="noopener noreferrer" title="${t("calendar")}" aria-label="${t("calendar")}">📅</a>
     <button class="icon-btn" data-te="${x.id}" aria-label="${t("edit")}">✎</button>
   </div>`;
 }
@@ -367,7 +502,7 @@ function viewToday(){
     <input type="time" id="ntime" aria-label="${t("time")}">
     <button class="btn mango">${t("add")}</button><button type="button" class="btn" id="mic-btn" aria-label="${t("speak")}">🎤 ${t("speak")}</button><button type="button" class="btn ghost" id="plan-btn">📆 ${t("plan")}</button></form></div>
   ${calSection(k)}
-  ${late.length?`<h2>⏰ ${t("overdue")}</h2><div class="card">${late.map(taskRow).join("")}</div>`:""}
+  ${late.length?`<h2 class="row" style="justify-content:space-between">⏰ ${t("overdue")} <button class="chip" id="mv-all">➡️ ${t("moveAllToday")}</button></h2><div class="card">${late.map(taskRow).join("")}</div>`:""}
   <h2>${t("tasksFor")}</h2>
   <div class="card">${now.length?now.map(taskRow).join(""):`<div class="empty">${t("noTasks")}</div>`}</div>
   <h2>${t("habitsToday")}</h2>
@@ -416,13 +551,27 @@ function viewProgress(){
   <div class="card"><div class="bars">${days.map((k,i)=>`<div class="bar ${k===today()?"today":""}"><span>${sc[i].pct}%</span><i style="height:${Math.max(3,sc[i].pct)}%"></i><span>${t("days")[new Date(k+"T12:00:00").getDay()]}</span></div>`).join("")}</div></div>
   <h2> </h2><div class="stats"><div class="stat"><b>${avg}%</b><span class="small muted">${t("avg")}</span></div>
   <div class="stat"><b>${hit}/7</b><span class="small muted">${t("daysGoal")}</span></div>
-  <div class="stat"><b>${streak()}</b><span class="small muted">🔥 ${t("streak")}</span></div></div>`;
+  <div class="stat"><b>${streak()}</b><span class="small muted">🔥 ${t("streak")}</span></div></div>
+  <h2>📸 ${t("album")}</h2><div id="album"><div class="empty">…</div></div>`;
+}
+async function fillAlbum(){
+  const el=$("#album");if(!el)return;let ps=[];try{ps=await PDB.all()}catch(e){}
+  if(!ps.length){el.innerHTML=`<div class="card"><div class="empty">${t("albumEmpty")}</div></div>`;return}
+  ps.sort((a,b)=>b.at-a.at);const by={};ps.forEach(p=>(by[p.date]=by[p.date]||[]).push(p));
+  el.innerHTML=Object.keys(by).sort().reverse().map(k=>`<div class="album-day">${shortDate(k)} · ${by[k].length} 📸</div>
+    <div class="album">${by[k].map(p=>`<figure><button data-pv="${esc(p.id)}" style="all:unset;cursor:pointer;display:block;width:100%;height:100%"><img src="${photoURL(p)}" alt="${esc(p.title)}" loading="lazy"></button><figcaption>${esc(p.title)}</figcaption></figure>`).join("")}</div>`).join("");
+  el.querySelectorAll("[data-pv]").forEach(b=>b.onclick=()=>{const p=ps.find(q=>q.id===b.dataset.pv);
+    openDialog(`<img class="photo-big" src="${photoURL(p)}" alt=""><p><b>${esc(p.title)}</b><br><span class="small muted">${shortDate(p.date)}</span></p>`,()=>{},
+      async()=>{await PDB.del(p.id);const x=S.tasks.find(y=>y.id===p.taskId);if(x&&x.photos)x.photos--;save();render()})});
 }
 function viewSettings(){
   return `<h2>${t("settings")}</h2><div class="card">
    <label class="small muted" for="s-name">${t("yourName")}</label><input id="s-name" value="${esc(S.name)}" style="width:100%">
    <label class="small muted" for="s-goal" style="display:block;margin-top:10px">${t("goal")}</label><input id="s-goal" type="number" min="10" max="100" step="5" value="${S.goal}" style="width:100%">
   </div>
+  <h2>🎨 ${t("theme")}</h2><div class="card">
+   <button class="theme-btn" data-th="auto" aria-pressed="${(S.theme||"auto")==="auto"}" style="width:100%;flex-direction:row;justify-content:center;margin-bottom:8px">🪄 ${t("themeAuto")} · ${THEMES[autoTheme()][2]}</button>
+   <div class="theme-grid">${Object.entries(THEMES).map(([k,v])=>`<button class="theme-btn" data-th="${k}" aria-pressed="${S.theme===k}"><span class="sw" data-theme="${k}" style="background:linear-gradient(135deg,var(--hero1),var(--hero2));border-bottom:6px solid var(--accent)"></span>${v[2]} ${S.lang==="ar"?v[1]:v[0]}</button>`).join("")}</div></div>
   ${GCLIENT.startsWith("__")?"":`<h2>📅 ${t("gTitle")}</h2><div class="card"><p class="small muted" style="margin-top:0">${t("gNote")}</p>${S.gcal.on?`<div class="row"><button class="btn" data-gs="1">🔄 ${t("gSync")}</button><button class="btn ghost" id="g-off">${t("gOff")}</button></div>`:`<button class="btn mango" data-gc="1">${t("gConnect")}</button>`}</div>`}
   <h2>${t("notif")}</h2><div class="card"><p class="small muted" style="margin-top:0">${t("notifNote")}</p><button class="btn" id="s-notif">${t("notifOn")}</button></div>
   <h2>${t("backup")}</h2><div class="card"><p class="small muted" style="margin-top:0">${t("about")}</p>
@@ -430,7 +579,7 @@ function viewSettings(){
    <label class="btn ghost" style="display:inline-block">${t("importB")}<input type="file" id="s-imp" accept="application/json,.json" hidden></label></div></div>
   <div class="card install" id="install-card"><b>📲 ${t("install")}</b><p class="small muted">${t("installIos")}</p><button class="btn mango" id="s-install">${t("installBtn")}</button></div>
   <div style="margin:22px 0 8px"><button class="btn danger" id="s-reset">${t("resetAll")}</button></div>
-  <p class="small muted">Yalla v1 · ${t("offline")}</p>`;
+  <p class="small muted">Yalla v5 · ${t("offline")}</p>`;
 }
 function render(){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
@@ -438,6 +587,8 @@ function render(){
   renderHero();renderTabs();
   const v={today:viewToday,habits:viewHabits,learn:()=>viewList("learn"),jobs:()=>viewList("jobs"),progress:viewProgress,settings:viewSettings}[tab];
   $("#view").innerHTML=v();bind();
+  if(document.documentElement.dataset.theme!==curTheme())applyTheme();
+  if(tab==="progress")fillAlbum();
 }
 
 /* ---------- dialogs ---------- */
@@ -568,9 +719,14 @@ function bind(){
   const f=$("#add-task");
   if(f) f.onsubmit=e=>{e.preventDefault();const v=$("#nt").value.trim();if(!v)return;
     const nx={id:uid(),title:v,date:today(),time:$("#ntime").value,done:false};S.tasks.push(nx);save();render();toast(t("added"));scheduleNotifs();gSaveTask(nx)};
-  document.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{const x=S.tasks.find(y=>y.id===b.dataset.tt);x.done=!x.done;x.doneAt=x.done?Date.now():null;
+  document.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{const x=S.tasks.find(y=>y.id===b.dataset.tt);x.done=!x.done;x.doneAt=x.done?Date.now():null;x.doneDate=x.done?today():"";
+    if(x.done){buzz(30);setTimeout(()=>{if(dayScore(today()).pct>=100)burst();toast(t("addPhoto"))},50)}
     if(x.done&&x.date<today())x.date=today(); save();render(); if(x.eventId)gSaveTask(x)});
   const pb=$("#plan-btn"); if(pb) pb.onclick=()=>planDialog();
+  document.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>askPhoto(b.dataset.ph));
+  document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>moveDialog(S.tasks.find(y=>y.id===b.dataset.mv)));
+  const ma=$("#mv-all"); if(ma) ma.onclick=()=>{S.tasks.filter(x=>!x.done&&x.date<today()).forEach(x=>{x.date=today();if(x.eventId||x.time)gSaveTask(x)});save();render();toast(t("moved"))};
+  document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();render()});
   const mb=$("#mic-btn"); if(mb) mb.onclick=startVoice;
   document.querySelectorAll("[data-gc]").forEach(b=>b.onclick=()=>gConnect(false));
   document.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>gReady()?gPull().then(gPushPending):gConnect(true));
@@ -578,7 +734,7 @@ function bind(){
   const go=$("#g-off"); if(go) go.onclick=()=>{S.gcal={on:false};S.calEvents=[];gToken=null;try{sessionStorage.removeItem("yalla.gtok")}catch(e){};save();render()};
   document.querySelectorAll("[data-te]").forEach(b=>b.onclick=()=>editTask(S.tasks.find(y=>y.id===b.dataset.te)));
   document.querySelectorAll("[data-hd]").forEach(b=>b.onclick=()=>{const h=S.habits.find(y=>y.id===b.dataset.hd),i=+b.dataset.i,k=today(),c=h.log[k]||0;
-    h.log[k]=(i<c)?i:i+1; if(!h.log[k])delete h.log[k]; save();render()});
+    h.log[k]=(i<c)?i:i+1; if(!h.log[k])delete h.log[k]; buzz(20); save();render(); if(dayScore(k).pct>=100)burst()});
   document.querySelectorAll("[data-he]").forEach(b=>b.onclick=()=>editHabit(S.habits.find(y=>y.id===b.dataset.he)));
   const nh=$("#new-habit"); if(nh) nh.onclick=()=>editHabit(null);
   document.querySelectorAll("[data-ln]").forEach(b=>b.onclick=()=>editItem(b.dataset.ln,null));
@@ -602,10 +758,10 @@ function exportBackup(){
   document.body.appendChild(a);a.click();a.remove();toast(t("exported"));
 }
 function importBackup(e){
-  const file=e.target.files[0];if(!file)return;
+  const file=e.target.files[0];if(!file)return; if(file.size>5e6)return toast("✖ backup");
   const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);
-    if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.habits))throw 0;
-    S=Object.assign(defaults(),d);save();render();toast(t("imported"))}catch(_){toast("✖ backup")}};
+    if(!d||typeof d!=="object"||!Array.isArray(d.tasks)||!Array.isArray(d.habits))throw 0;
+    S=sanitizeState(d);save();render();toast(t("imported"))}catch(_){toast("✖ backup")}};
   r.readAsText(file);
 }
 
@@ -633,7 +789,8 @@ addEventListener("online",renderHero);addEventListener("offline",renderHero);
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();render();scheduleNotifs()}},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();scheduleNotifs()}});
 
-render();scheduleNotifs();
+$("#cam").onchange=onPhoto;
+applyTheme();render();scheduleNotifs();
 // auto-sync when opened (silent if Google remembers the consent)
 window.addEventListener("load",()=>{let n=0;const iv=setInterval(()=>{n++;if(gInit()||n>20){clearInterval(iv);
   if(S.gcal.on&&navigator.onLine){ if(gReady())gPull().then(gPushPending); else try{gConnect(true)}catch(e){} }}},300)});
